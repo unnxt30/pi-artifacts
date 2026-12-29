@@ -1,0 +1,20 @@
+{
+  "name": "pi-artifacts",
+  "version": "0.1.0",
+  "description": "Pi extension and skill that turn results into editorial, self-contained HTML artifacts: reports, data stories, and technical explanations.",
+  "type": "module",
+  "license": "MIT",
+  "keywords": ["pi-package", "artifacts", "data-visualization", "html", "reports"],
+  "files": ["extension.ts", "build.mjs", "kit", "skills", "examples", "README.md"],
+  "bin": { "pi-artifact-build": "./build.mjs" },
+  "scripts": {
+    "test": "node --test"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
+  },
+  "pi": {
+    "extensions": ["./extension.ts"],
+    "skills": ["./skills"]
+  }
+}

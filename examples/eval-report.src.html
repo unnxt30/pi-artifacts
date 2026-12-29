@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <title>Example: the retrieval change lifts solve rate by seven points</title>
+</head>
+<body>
+<main class="article">
+  <p class="kicker">Example eval report · illustrative data</p>
+  <h1>The retrieval change lifts solve rate by seven points</h1>
+  <p class="dek">Across 240 tasks the candidate solves 38% against a 31% baseline. Most of the gain comes from multi-file tasks; median cost per task rises by 9 cents.</p>
+  <p class="byline">Every number on this page is invented to demonstrate the kit.</p>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-value">38%</div><div class="stat-label">Tasks solved</div><div class="stat-note">baseline 31% <span class="up">+7 pts</span></div></div>
+    <div class="stat"><div class="stat-value">$0.52</div><div class="stat-label">Median cost per task</div><div class="stat-note">baseline $0.43 <span class="down">+21%</span></div></div>
+    <div class="stat"><div class="stat-value">240</div><div class="stat-label">Tasks per run</div><div class="stat-note">8 repositories, 3 seeds</div></div>
+  </div>
+
+  <figure class="wide">
+    <p class="fig-title">The candidate pulls ahead after the index rebuild</p>
+    <p class="fig-sub">Tasks solved, % of 240, nightly runs</p>
+    <div data-chart><script type="application/json">
+    { "type": "line", "x": "day", "y": "rate", "series": "runner", "highlight": ["Candidate"],
+      "yFormat": { "suffix": "%" },
+      "annotations": [{ "x": "2026-05-05", "y": 35, "text": "Index rebuilt", "align": "end" }],
+      "refs": [{ "value": 40, "label": "Target" }],
+      "data": [
+        { "day": "2026-05-01", "runner": "Baseline", "rate": 30 }, { "day": "2026-05-02", "runner": "Baseline", "rate": 31 },
+        { "day": "2026-05-03", "runner": "Baseline", "rate": 30 }, { "day": "2026-05-04", "runner": "Baseline", "rate": 32 },
+        { "day": "2026-05-05", "runner": "Baseline", "rate": 31 }, { "day": "2026-05-06", "runner": "Baseline", "rate": 31 },
+        { "day": "2026-05-07", "runner": "Baseline", "rate": 30 }, { "day": "2026-05-08", "runner": "Baseline", "rate": 31 },
+        { "day": "2026-05-01", "runner": "Candidate", "rate": 31 }, { "day": "2026-05-02", "runner": "Candidate", "rate": 32 },
+        { "day": "2026-05-03", "runner": "Candidate", "rate": 31 }, { "day": "2026-05-04", "runner": "Candidate", "rate": 33 },
+        { "day": "2026-05-05", "runner": "Candidate", "rate": 35 }, { "day": "2026-05-06", "runner": "Candidate", "rate": 37 },
+        { "day": "2026-05-07", "runner": "Candidate", "rate": 38 }, { "day": "2026-05-08", "runner": "Candidate", "rate": 38 }
+      ] }
+    </script></div>
+    <figcaption>Illustrative data. Each point is one nightly run of 240 tasks.</figcaption>
+  </figure>
+
+  <h2>Multi-file tasks account for most of the gain</h2>
+  <p>Single-file tasks barely move. The candidate gains where the agent has to find code it was not pointed at, which is what the retrieval change targets.</p>
+  <p class="margin-note">Task size is the number of files in the reference change.</p>
+
+  <figure class="wide">
+    <p class="fig-title">The gap widens as tasks touch more files</p>
+    <div class="tabs" data-tabs>
+      <button data-tab="gap">By task size</button>
+      <button data-tab="repo">By repository</button>
+    </div>
+    <div data-panel="gap">
+      <p class="fig-sub">Tasks solved, %, by files in the reference change</p>
+      <div data-chart><script type="application/json">
+      { "type": "dot", "x": "rate", "y": "size", "series": "runner", "xFormat": { "suffix": "%" }, "zero": true,
+        "data": [
+          { "size": "1 file", "runner": "Baseline", "rate": 52 }, { "size": "1 file", "runner": "Candidate", "rate": 54 },
+          { "size": "2–3 files", "runner": "Baseline", "rate": 33 }, { "size": "2–3 files", "runner": "Candidate", "rate": 41 },
+          { "size": "4–7 files", "runner": "Baseline", "rate": 18 }, { "size": "4–7 files", "runner": "Candidate", "rate": 29 },
+          { "size": "8+ files", "runner": "Baseline", "rate": 6 }, { "size": "8+ files", "runner": "Candidate", "rate": 15 }
+        ] }
+      </script></div>
+    </div>
+    <div data-panel="repo">
+      <p class="fig-sub">Change in tasks solved, percentage points, candidate minus baseline</p>
+      <div data-chart><script type="application/json">
+      { "type": "bar", "x": "delta", "y": "repo", "sort": "desc", "xFormat": { "suffix": " pts" }, "highlight": ["search-core", "billing"],
+        "data": [
+          { "repo": "search-core", "delta": 14 }, { "repo": "billing", "delta": 11 }, { "repo": "web-app", "delta": 8 },
+          { "repo": "gateway", "delta": 6 }, { "repo": "ml-infra", "delta": 5 }, { "repo": "docs-site", "delta": 2 },
+          { "repo": "cli", "delta": -1 }, { "repo": "mobile", "delta": -3 }
+        ] }
+      </script></div>
+    </div>
+    <figcaption>Illustrative data. 30 tasks per repository.</figcaption>
+  </figure>
+
+  <h2>The gain costs nine cents a task</h2>
+  <p>Solved tasks cost more because the candidate reads more context. The relationship holds across repositories, with <span class="hl">mobile as the outlier</span>: more spend and a lower solve rate.</p>
+
+  <div class="cols wide">
+    <figure>
+      <p class="fig-title">Repositories that cost more also solve more</p>
+      <p class="fig-sub">Candidate, per repository</p>
+      <div data-chart><script type="application/json">
+      { "type": "scatter", "x": "cost", "y": "rate", "label": "repo", "highlight": ["mobile"],
+        "xLabel": "Median cost, $", "yLabel": "Solved, %", "xFormat": { "prefix": "$", "digits": 2 }, "yFormat": { "suffix": "%" },
+        "data": [
+          { "repo": "search-core", "cost": 0.61, "rate": 47 }, { "repo": "billing", "cost": 0.58, "rate": 44 },
+          { "repo": "web-app", "cost": 0.5, "rate": 40 }, { "repo": "gateway", "cost": 0.47, "rate": 37 },
+          { "repo": "ml-infra", "cost": 0.55, "rate": 39 }, { "repo": "docs-site", "cost": 0.38, "rate": 35 },
+          { "repo": "cli", "cost": 0.41, "rate": 33 }, { "repo": "mobile", "cost": 0.66, "rate": 28 }
+        ] }
+      </script></div>
+      <figcaption>Illustrative data.</figcaption>
+    </figure>
+    <figure>
+      <p class="fig-title">Most tasks finish within 40 turns</p>
+      <p class="fig-sub">Candidate, tasks by turns used</p>
+      <div data-chart><script type="application/json">
+      { "type": "column", "x": "turns", "y": "tasks", "highlight": ["81+"],
+        "data": [
+          { "turns": "1–20", "tasks": 88 }, { "turns": "21–40", "tasks": 76 }, { "turns": "41–60", "tasks": 41 },
+          { "turns": "61–80", "tasks": 21 }, { "turns": "81+", "tasks": 14 }
+        ] }
+      </script></div>
+      <figcaption>Illustrative data. The 14 tasks over 80 turns hit the turn limit.</figcaption>
+    </figure>
+  </div>
+
+  <h2>How the candidate finds the second file</h2>
+  <figure class="wide stepper">
+    <p class="fig-title">Retrieval runs again after the first edit</p>
+    <div class="scroll-x"><svg viewBox="0 0 720 150" role="img" aria-label="Retrieval loop in three stages" font-family="var(--sans)" font-size="13">
+      <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker></defs>
+      <g data-on="0+">
+        <rect x="10" y="48" width="150" height="54" fill="var(--surface)" stroke="var(--ink)"/>
+        <text x="85" y="80" text-anchor="middle" fill="var(--ink)">Task prompt</text>
+        <line x1="160" y1="75" x2="278" y2="75" stroke="var(--muted)" marker-end="url(#arrow)"/>
+        <text x="220" y="66" text-anchor="middle" fill="var(--muted)" font-size="12">queries index</text>
+        <rect x="280" y="48" width="150" height="54" fill="var(--surface)" stroke="var(--ink)"/>
+        <text x="355" y="80" text-anchor="middle" fill="var(--ink)">First file</text>
+      </g>
+      <g data-on="1+">
+        <line x1="430" y1="75" x2="548" y2="75" stroke="var(--muted)" marker-end="url(#arrow)"/>
+        <text x="490" y="66" text-anchor="middle" fill="var(--muted)" font-size="12">edits</text>
+        <rect x="550" y="48" width="160" height="54" fill="var(--surface)" stroke="var(--ink)"/>
+        <text x="630" y="80" text-anchor="middle" fill="var(--ink)">Changed symbols</text>
+      </g>
+      <g data-on="2">
+        <path d="M630,102 V132 H355 V104" fill="none" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <text x="492" y="126" text-anchor="middle" fill="var(--accent)" font-size="12">re-queries with the changed symbols</text>
+      </g>
+    </svg></div>
+    <div class="step"><p><strong>1.</strong> The prompt is used to query the index, as in the baseline.</p></div>
+    <div class="step"><p><strong>2.</strong> The agent edits the first file and records which symbols changed.</p></div>
+    <div class="step"><p><strong>3.</strong> New in the candidate: those symbols drive a second query, which surfaces callers in other files.</p></div>
+    <figcaption>Simplified. The loop repeats until no new files are returned.</figcaption>
+  </figure>
+
+  <h2>Results by repository</h2>
+  <div class="table-wrap wide">
+    <table data-sortable>
+      <thead><tr><th>Repository</th><th class="num">Baseline</th><th class="num">Candidate</th><th class="num">Change</th><th>Verdict</th></tr></thead>
+      <tbody>
+        <tr><td>search-core</td><td class="num">33%</td><td class="num">47%</td><td class="num" data-value="14">+14 pts</td><td><span class="chip good">Better</span></td></tr>
+        <tr><td>billing</td><td class="num">33%</td><td class="num">44%</td><td class="num" data-value="11">+11 pts</td><td><span class="chip good">Better</span></td></tr>
+        <tr><td>cli</td><td class="num">34%</td><td class="num">33%</td><td class="num" data-value="-1">−1 pt</td><td><span class="chip warn">Flat</span></td></tr>
+        <tr><td>mobile</td><td class="num">31%</td><td class="num">28%</td><td class="num" data-value="-3">−3 pts</td><td><span class="chip bad">Worse</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <details>
+    <summary>Method and caveats</summary>
+    <p>Three seeds per task; a task counts as solved when two of three seeds pass. With 30 tasks per repository, a difference under about 10 points is within noise.</p>
+  </details>
+
+  <p class="footer">Example artifact for the pi-artifacts kit.</p>
+</main>
+</body>
+</html>
